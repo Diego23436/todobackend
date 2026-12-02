@@ -20,12 +20,17 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'nn$hwwb%4%-rj)ur$pe@(t&q=5_3o*4%8(uyjkheu$^*!p78u8'
+# Read from the environment; the default keeps local development working.
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'nn$hwwb%4%-rj)ur$pe@(t&q=5_3o*4%8(uyjkheu$^*!p78u8'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Environment variables are strings, so convert explicitly ('False' would be truthy).
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 # Application definition
@@ -113,8 +118,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -123,6 +126,10 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 
+# Default primary key type for models (Django 3.2+). AutoField matches the
+# existing 0001 migration, so no table change is needed.
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+
 # CORS Settings
 
-CORS_ORIGIN_ALLOW_ALL = True
+CORS_ALLOW_ALL_ORIGINS = True

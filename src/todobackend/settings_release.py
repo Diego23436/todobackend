@@ -2,7 +2,7 @@ from .settings import *
 import os
 
 # Disable debug
-DEBUG = True
+DEBUG = False
 
 # Set secret key
 SECRET_KEY = os.environ.get('SECRET_KEY', SECRET_KEY)
@@ -13,16 +13,16 @@ ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
 # Database settings
 DATABASES = {
     'default': {
-        'ENGINE': 'mysql.connector.django',
+        'ENGINE': 'django.db.backends.mysql',
         'NAME': os.environ.get('MYSQL_DATABASE','todobackend'),
         'USER': os.environ.get('MYSQL_USER','todo'),
         'PASSWORD': os.environ.get('MYSQL_PASSWORD','password'),
         'HOST': os.environ.get('MYSQL_HOST','localhost'),
         'PORT': os.environ.get('MYSQL_PORT','3306'),
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
+        },
     },
-    'OPTIONS': {
-      'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
-    }
 }
 
 STATIC_ROOT = os.environ.get('STATIC_ROOT', '/public/static')
